@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Management System</title>
+
+    <!-- CSS START -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        .container {
+            width: 70%;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            flex: 1;
+            padding: 8px;
+        }
+
+        button {
+            padding: 8px 12px;
+            border: none;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .actions button {
+            margin: 0 5px;
+            background: #28a745;
+        }
+
+        .actions button.delete {
+            background: #dc3545;
+        }
+    </style>
+    <!-- CSS END -->
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Employee Management System</h2>
+
+    <form id="employeeForm">
+        <input type="text" id="name" placeholder="Employee Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="text" id="role" placeholder="Role" required>
+        <button type="submit">Save</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="employeeList"></tbody>
+    </table>
+</div>
+
+<!-- JAVASCRIPT START -->
+<script>
+    let employees = JSON.parse(localStorage.getItem("employees")) || [];
+    let editIndex = -1;
+
+    const form = document.getElementById("employeeForm");
+    const employeeList = document.getElementById("employeeList");
+
+    function displayEmployees() {
+        employeeList.innerHTML = "";
+
+        employees.forEach((emp, index) => {
+            employeeList.innerHTML += `
+                <tr>
+                    <td>${emp.name}</td>
+                    <td>${emp.email}</td>
+                    <td>${emp.role}</td>
+                    <td class="actions">
+                        <button onclick="editEmployee(${index})">Edit</button>
+                        <button class="delete" onclick="deleteEmployee(${index})">Delete</button>
+                    </td>
+                </tr>
+            `;
+        });
+
+        localStorage.setItem("employees", JSON.stringify(employees));
+    }
+
+    form.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const role = document.getElementById("role").value;
+
+        if (editIndex === -1) {
+            employees.push({ name, email, role });
+        } else {
+            employees[editIndex] = { name, email, role };
+            editIndex = -1;
+        }
+
+        form.reset();
+        displayEmployees();
+    });
+
+    function editEmployee(index) {
+        document.getElementById("name").value = employees[index].name;
+        document.getElementById("email").value = employees[index].email;
+        document.getElementById("role").value = employees[index].role;
+        editIndex = index;
+    }
+
+    function deleteEmployee(index) {
+        employees.splice(index, 1);
+        displayEmployees();
+    }
+
+    displayEmployees();
+</script>
+<!-- JAVASCRIPT END -->
+
+</body>
+</html>
+, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
